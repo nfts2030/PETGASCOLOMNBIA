@@ -8,12 +8,12 @@
     "intranet": "INTRANET"
   },
   "marquee": {
-    "welcome": "BIENVENIDO A PETGAS MÉXICO",
+    "welcome": "BIENVENIDO A PETGAS COLOMBIA",
     "tagline": "Transformando residuos plásticos en energía sostenible"
   },
   "mobileMode": "Modo Móvil",
   "hero": {
-    "welcome": "BIENVENIDO A PETGAS MÉXICO",
+    "welcome": "BIENVENIDO A PETGAS COLOMBIA",
     "title": "ENERGETIZANDO EL FUTURO CON ACCIONES POSITIVAS PARA EL PLANETA",
     "subtitle_prefix": "La tecnología de Petgas transforma plásticos no reciclables en:",
     "gasoline": "Gasolina",
@@ -179,6 +179,19 @@
     "coque_prop1": "2% del total",
     "coque_prop2": "Minimizado",
     "coque_prop3": "Gestionado responsablemente"
+  },
+  "gallery": {
+    "title": "Nuestra Galería",
+    "images": {
+      "image1": "Imagen 1",
+      "image2": "Imagen 2",
+      "image3": "Imagen 3",
+      "image4": "Imagen 4",
+      "image5": "Imagen 5"
+    }
+  },
+  "mission": {
+    "text": "En Petgas Colombia, nos dedicamos a transformar los residuos plásticos que no cuentan con una correcta disposición final e históricamente son depositados en basureros a cielo abierto, generando una gran proliferación de GEI así como de micro plásticos que atentan contra toda la vida en la tierra."
   },
   "contact": {
     "title": "Contáctanos",

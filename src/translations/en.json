@@ -8,12 +8,12 @@
     "intranet": "INTRANET"
   },
   "marquee": {
-    "welcome": "WELCOME TO PETGAS MEXICO",
+    "welcome": "WELCOME TO PETGAS COLOMBIA",
     "tagline": "Transforming plastic waste into sustainable energy"
   },
   "mobileMode": "Mobile Mode",
   "hero": {
-    "welcome": "WELCOME TO PETGAS MEXICO",
+    "welcome": "WELCOME TO PETGAS COLOMBIA",
     "title": "ENERGIZING THE FUTURE WITH POSITIVE ACTIONS FOR THE PLANET",
     "subtitle_prefix": "Petgas technology transforms non-recyclable plastics into:",
     "gasoline": "Gasoline",
@@ -179,6 +179,19 @@
     "coque_prop1": "2% of total",
     "coque_prop2": "Minimized",
     "coque_prop3": "Managed responsibly"
+  },
+  "gallery": {
+    "title": "Our Gallery",
+    "images": {
+      "image1": "Image 1",
+      "image2": "Image 2",
+      "image3": "Image 3",
+      "image4": "Image 4",
+      "image5": "Image 5"
+    }
+  },
+  "mission": {
+    "text": "At Petgas Colombia, we are dedicated to transforming plastic waste that lacks proper final disposal and has historically been deposited in open-air landfills, generating a significant proliferation of GHGs as well as microplastics that threaten all life on earth."
   },
   "contact": {
     "title": "Contact Us",

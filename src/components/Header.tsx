@@ -1,157 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import styled, { keyframes } from 'styled-components';
+import styled from 'styled-components';
 import LanguageSelector from './LanguageSelector';
 import MobileModeIndicator from './ui/MobileModeIndicator';
 import useMobileDetection from '../hooks/useMobileDetection';
 import { useLanguage } from '../contexts/LanguageContext';
+import Marquee from './Marquee';
 
-// Animación de la marquesina mejorada
-const marquee = keyframes`
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
-`;
-
-const MarqueeContainer = styled.div`
-  background: var(--bg-gradient-primary);
-  color: var(--text-color);
-  padding: 0.7rem 0;
-  overflow: hidden;
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  white-space: nowrap;
-  font-size: 0.95rem;
-  font-weight: 600;
-  line-height: 1.3;
-  height: 44px;
-  display: flex !important;
-  align-items: center;
-  z-index: 1000;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--bg-gradient-accent);
-  }
-  
-  @media (min-width: 768px) {
-    font-size: 1.05rem;
-    height: 48px;
-    padding: 0.8rem 0;
-  }
-`;
-
-const MarqueeContent = styled.div`
-  display: inline-flex !important;
-  align-items: center;
-  white-space: nowrap;
-  animation: ${marquee} 60s linear infinite;
-  will-change: transform;
-  position: relative;
-  padding: 0 1rem;
-  
-  @media (min-width: 768px) {
-    animation-duration: 80s;
-    padding: 0 2rem;
-  }
-  
-  @keyframes ${marquee} {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-`;
-
-const MarqueeItem = styled.span`
-  display: inline-flex !important;
-  align-items: center;
-  padding: 0 1.5rem;
-  position: relative;
-  white-space: nowrap;
-  font-weight: 500;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-  flex-shrink: 0;
-  
-  @media (min-width: 768px) {
-    padding: 0 2rem;
-  }
-  
-  &:not(:last-child)::after {
-    content: '•';
-    position: absolute;
-    right: -5px;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 0.8em;
-    line-height: 1;
-  }
-`;
-
-const MarqueeImage = styled.img`
-  height: 24px;
-  width: auto;
-  margin: 0 0.75rem;
-  vertical-align: middle;
-  filter: drop-shadow(0 0 5px rgba(17, 145, 75, 0.6));
-  transition: transform 0.3s ease, filter 0.3s ease;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 2;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle, rgba(17,145,75,0.4) 0%, rgba(17,145,75,0.1) 60%, rgba(0,0,0,0) 80%);
-    filter: blur(4px);
-    z-index: -1;
-    opacity: 0.7;
-    transition: opacity 0.3s ease;
-  }
-  
-  &:hover {
-    filter: drop-shadow(0 0 8px rgba(17, 145, 75, 0.8));
-    transform: scale(1.1);
-    
-    &::after {
-      opacity: 0.9;
-    }
-  }
-  
-  &:hover {
-    transform: scale(1.1);
-  }
-  
-  @media (min-width: 768px) {
-    height: 22px;
-    margin: 0 1rem;
-  }
-`;
-
-const MarqueeText = styled.span`
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-  font-size: 0.9em;
-  
-  &.highlight {
-    color: #b3ff00;
-    font-weight: 600;
-  }
-  
-  @media (min-width: 768px) {
-    font-size: 1em;
-  }
-`;
+// Marquee component has been moved to a separate file
 
 
 
@@ -503,18 +359,7 @@ const Header: React.FC = () => {
   
   return (
     <>
-      <MarqueeContainer>
-        <MarqueeContent>
-          {[...Array(4)].map((_, i) => (
-            <MarqueeItem key={i}>
-              <MarqueeText>{t('marquee.welcome')}</MarqueeText>
-              <MarqueeImage src="/img/bote_gasolina.png" alt="Bote de gasolina" style={{ height: '28px' }} />
-              <MarqueeText className="highlight">{t('marquee.tagline')}</MarqueeText>
-              <MarqueeImage src="/img/hero/logoGlow.png" alt="PETGAS Logo" style={{ height: '32px' }} />
-            </MarqueeItem>
-          ))}
-        </MarqueeContent>
-      </MarqueeContainer>
+      <Marquee />
       
       <HeaderContainer>
         <Nav>

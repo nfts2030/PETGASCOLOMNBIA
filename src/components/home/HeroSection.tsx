@@ -2,11 +2,7 @@ import React from 'react';
 import styled, { keyframes } from 'styled-components';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-// Animación para el resplandor del logo
-const pulse = keyframes`
-  0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
-  100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.1); }
-`;
+// Animation for floating effect
 
 // Animaciones
 const float = keyframes`
@@ -36,13 +32,14 @@ const HeroContainer = styled.section`
   min-height: 100dvh;
   width: 100%;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   background: #0a2e38;
   overflow: hidden;
-  padding: 100px 1.5rem 10vh;
+  padding: 0 1.5rem;
   box-sizing: border-box;
   margin-top: 80px; /* Asegura espacio para el header fijo */
+  padding-top: 60px; /* Espacio adicional en la parte superior */
   
   &::before {
     content: '';
@@ -117,15 +114,15 @@ const HeroTitle = styled.h1`
 
 const WelcomeText = styled.div`
   margin-bottom: 1.2rem;
-  font-size: 1.8rem;
+  font-size: 2rem;
   color: white;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 
                -1px -1px 0 #000,  
                1px -1px 0 #000,
                -1px 1px 0 #000,
                1px 1px 0 #000;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+  font-weight: 800;
+  letter-spacing: 2px;
   text-align: center;
   width: 100%;
   text-transform: uppercase;
@@ -174,35 +171,28 @@ const HeroSubtitle = styled.p`
   }
 `;
 
-const LogoGlow = styled.div`
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(17,145,75,0.6) 0%, rgba(17,145,75,0.2) 60%, rgba(0,0,0,0) 80%);
-  filter: blur(8px);
-  animation: ${pulse} 4s infinite alternate;
-  z-index: 1;
-  opacity: 0.8;
-`;
 
 const LogoContainer = styled.div`
   position: relative;
-  width: 120px;
-  height: 120px;
   margin: 2rem auto 1.5rem;
   z-index: 2;
+  text-align: center;
+`;
+
+const ColombiaLogo = styled.div`
+  display: inline-block;
+  margin: 0 auto 2rem;
+  padding: 10px;
   
   img {
-    width: 100%;
-    height: 100%;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 80vh;
     object-fit: contain;
-    position: relative;
-    z-index: 2;
-    filter: drop-shadow(0 0 15px rgba(17, 200, 100, 0.7));
+    filter: 
+      drop-shadow(0 0 15px rgba(17, 200, 100, 0.8))
+      drop-shadow(0 0 30px rgba(0, 0, 0, 0.9));
     animation: ${float} 3s ease-in-out infinite;
   }
 `;
@@ -250,8 +240,9 @@ const HeroSection: React.FC = React.memo(() => {
     <HeroContainer>
       <HeroContent>
         <LogoContainer>
-          <img src="/img/logoGlow.png" alt="PETGAS Logo" />
-          <LogoGlow />
+          <ColombiaLogo>
+            <img src="/img/logo_colombia-removebg-preview.png" alt="Petgas Colombia" />
+          </ColombiaLogo>
         </LogoContainer>
         <WelcomeText>{t('hero.welcome')}</WelcomeText>
         

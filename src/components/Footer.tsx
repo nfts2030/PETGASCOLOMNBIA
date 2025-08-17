@@ -412,7 +412,7 @@ const Footer: React.FC = () => {
           </SocialIcons>
         </FooterLogo>
         <FooterBottom>
-          <p>© {currentYear} PETGAS MÉXICO. Todos los derechos reservados.</p>
+          <p>© {currentYear} PETGAS COLOMBIA. Todos los derechos reservados.</p>
           <FooterLinks>
             <a href="mailto:contacto@petgas.com.mx">contacto@petgas.com.mx</a>
           </FooterLinks>
